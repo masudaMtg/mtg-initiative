@@ -1,0 +1,18 @@
+# masuda-mtg.com/initiative で公開するための Cloudflare Workers 設定。
+# masuda-mtg.com/* は jacerun の Worker が受け持っているが、
+# こちらのルートの方が細かいので /initiative 以下だけはこの Worker が優先される（phrasebook と同じ仕組み）。
+
+name = "mtg-initiative"
+compatibility_date = "2025-12-01"
+
+# npm run build の出力（dist/initiative/…）を静的ファイルとして配信する。
+# masuda-mtg.com/initiative/ → dist/initiative/index.html
+# masuda-mtg.com/initiative  → /initiative/ に転送（auto-trailing-slash）
+[assets]
+directory = "./dist"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+
+[[routes]]
+pattern = "masuda-mtg.com/initiative*"
+zone_name = "masuda-mtg.com"
