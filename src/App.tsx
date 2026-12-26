@@ -241,23 +241,17 @@ export default function App() {
     const isCurrentPlayerRoom = activePlayer.currentRoomId === roomId;
     const canMoveTo = activePlayer.currentRoomId ? CONNECTIONS[activePlayer.currentRoomId].includes(roomId) : roomId === 'entrance';
 
-    // 罠だ・闘技場・隠し部屋は、説明文の行数が違っても文字の上辺が闘技場に揃うよう、
-    // この3部屋だけ中央寄せをやめて、闘技場の現在の位置に固定する。
-    const ALIGN_TOP_TO_ARENA = ['trap', 'arena', 'secret_room'];
-    const alignTopToArena = ALIGN_TOP_TO_ARENA.includes(roomId);
-
     return (
       <motion.div
         key={roomId}
         id={`room-${roomId}`}
         whileTap={{ scale: 0.98 }}
-        className={`relative p-2 rounded-lg border-2 transition-all duration-300 cursor-pointer flex flex-col items-center ${alignTopToArena ? 'justify-start' : 'justify-center'} text-center gap-1 h-full w-full ${isDarkMode ? 'shadow-none' : 'shadow-sm'}
-          ${isCurrentPlayerRoom
-            ? isDarkMode ? 'border-indigo-500 bg-indigo-500/20' : 'border-indigo-600 bg-indigo-50/50'
+        className={`relative p-2 rounded-lg border-2 transition-all duration-300 cursor-pointer flex flex-col items-center justify-center text-center gap-1 h-full w-full ${isDarkMode ? 'shadow-none' : 'shadow-sm'}
+          ${isCurrentPlayerRoom 
+            ? isDarkMode ? 'border-indigo-500 bg-indigo-500/20' : 'border-indigo-600 bg-indigo-50/50' 
             : isDarkMode ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-white'}
           ${canMoveTo ? 'ring-2 ring-amber-400 ring-offset-1 border-amber-200' : ''}
         `}
-        style={alignTopToArena ? { paddingTop: '40px' } : undefined}
         onClick={() => handleRoomClick(roomId)}
       >
         <h3 className={`font-bold text-[18px] tracking-tight leading-none ${
