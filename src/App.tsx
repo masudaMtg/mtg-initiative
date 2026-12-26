@@ -254,14 +254,14 @@ export default function App() {
         `}
         onClick={() => handleRoomClick(roomId)}
       >
-        <h3 className={`font-bold text-[16px] tracking-tight leading-none ${
+        <h3 className={`font-bold text-[18px] tracking-tight leading-none ${
           isCurrentPlayerRoom 
             ? isDarkMode ? 'text-white' : 'text-indigo-900' 
             : isDarkMode ? 'text-slate-100' : 'text-slate-800'
         }`}>
           {room.name[lang]}
         </h3>
-        <p className={`text-[8px] leading-[1.2] font-sans break-words whitespace-pre-line w-full overflow-visible px-1 ${
+        <p className={`text-[10px] leading-[1.2] font-sans break-words whitespace-pre-line w-full overflow-visible px-1 ${
           isCurrentPlayerRoom && isDarkMode ? 'text-indigo-200' : isDarkMode ? 'text-slate-400' : 'text-slate-500'
         }`}>
           {room.description[lang]}
