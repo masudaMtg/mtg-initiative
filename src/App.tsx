@@ -246,7 +246,7 @@ export default function App() {
         key={roomId}
         id={`room-${roomId}`}
         whileTap={{ scale: 0.98 }}
-        className={`relative p-2 pt-3 rounded-lg border-2 transition-all duration-300 cursor-pointer flex flex-col items-center justify-start text-center gap-1 h-full w-full ${isDarkMode ? 'shadow-none' : 'shadow-sm'}
+        className={`relative p-2 rounded-lg border-2 transition-all duration-300 cursor-pointer flex flex-col items-center justify-center text-center gap-1 h-full w-full ${isDarkMode ? 'shadow-none' : 'shadow-sm'}
           ${isCurrentPlayerRoom 
             ? isDarkMode ? 'border-indigo-500 bg-indigo-500/20' : 'border-indigo-600 bg-indigo-50/50' 
             : isDarkMode ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-white'}
